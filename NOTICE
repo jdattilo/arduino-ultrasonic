@@ -1,0 +1,39 @@
+NOTICE — license lineage for this repository
+==============================================
+
+This library is licensed GPL-3.0-or-later (see LICENSE). It is not a
+wholly original work; it carries forward and is derived from earlier
+GPL-licensed code, per the history block retained at the top of
+Ultrasonic.h and Ultrasonic.cpp:
+
+  ITead Studio          - Original concepts (01/20/2010)
+  cnobile               - HCSR04 Library  (08/10/2011)
+  Joseph Dattilo (Virtuabotix LLC) - Version 1S0A (02/28/2012)
+                          Added Arduino 1.0 compatibility
+  Joseph Dattilo (Virtuabotix LLC) - Version 1S1A (04/21/2012)
+                          Added one-wire support
+  Joseph Dattilo (Virtuabotix LLC) - Version 2S0A (05/06/2012)
+                          Complete library re-write adding Versalino support,
+                          improved one-wire mode, additional timing overloads,
+                          removed standard-deviation/statistical helpers
+                          (moved to a separate analysis library)
+
+Joseph Dattilo's authorship applies to the 1S0A/1S1A/2S0A revisions
+(the Arduino 1.0 compatibility work, one-wire mode, Versalino bus
+support, and the 2012 rewrite). The underlying HC-SR04 timing approach
+and its original GPL license terms are inherited from cnobile's 2011
+HCSR04 library, which itself builds on ITead Studio's 2010 concepts.
+This lineage is preserved here, unaltered, as required by the GPL.
+
+The two example sketches under examples/ (UltrasonicDemo,
+UltrasonicStdDev) originate from cnobile's HCSR04Ultrasonic examples
+(SVN, 2011-09-17) and are included largely as-is.
+
+KNOWN ISSUE: examples/UltrasonicStdDev/UltrasonicStdDev.pde calls
+`ultrasonic.sampleCreate(...)` and `ultrasonic.unbiasedStdDev(...)`.
+Those methods are NOT present in this repository's Ultrasonic.h/.cpp —
+they were intentionally removed in the 2S0A rewrite (see history block
+above: "statistical operations being moved to a dedicated analysis
+library"). That example sketch will not compile against this version
+of the library. It is kept here for historical completeness; use
+examples/UltrasonicDemo for a working example.
